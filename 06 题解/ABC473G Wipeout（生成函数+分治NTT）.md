@@ -53,3 +53,40 @@ $$
 回到原问题，朴素的合并即使用 NTT 优化后也是 $\Theta(n^2\log n)$ 的，但我们可以采用归并排序的策略，先合并小的在合成大的，这样最终的复杂度是 $\Theta(n \log^2 n)$，可以接受.
 
 [AC code](https://atcoder.jp/contests/abc473/submissions/78957650)
+
+
+
+
+#### [Codeforces Round 1140 (Div. 3)](https://codeforces.com/contest/2295)
+
+A - D 不讲。
+
+##### [E. Division Path](https://codeforces.com/contest/2295/problem/E)
+
+#####  [F. Monkey Jumps](https://codeforces.com/contest/2295/problem/F)
+
+##### [G. Shortest Statement Ever](https://codeforces.com/contest/2295/problem/G)
+
+给定 ${}n{}$ ，求：
+$$
+\left [\sum_{x=1}^n\sum_{y=1}^n\sum_{z=1}^n \gcd(x+y,y+z,x+z)\right] \mod 10^9+7
+$$
+
+正难则反，考虑给定 ${}d=\gcd(x+y,y+z,x+z){}$，求满足要求的 ${}x,y,z{}$ 的对数。
+
+
+
+
+
+
+$$
+\sum_{d\mid n}\varphi(d)=n
+$$
+有一个非常巧妙的证明，为了方便理解，先取 ${}n=12{}$，写下这样 ${}12{}$ 个分数：
+$$
+\frac{1}{12}, \frac{2}{12}, \frac{3}{12},\frac{4}{12}, \frac{5}{12}, \frac{6}{12},\frac{7}{12}, \frac{8}{12}, \frac{9}{12},\frac{10}{12}, \frac{11}{12}, \frac{12}{12}
+$$
+将其约分，得到分母分子互质的 ${}12{}$ 个数，如下：
+$${}\frac{1}{12}, \frac{1}{6}, \frac{1}{4}, \frac{5}{12}, \frac{1}{2}, \frac{7}{12}, \frac{2}{3}, \frac{3}{4}, \frac{5}{6}, \frac{11}{12}, 1{}$$
+这里的分母都是 ${}n=12{}$ 的约数，分子都是与分母互质的数，因此就证明了上面的式子。
+
